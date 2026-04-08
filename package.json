@@ -1,0 +1,13 @@
+{
+  "devDependencies": {
+    "autoprefixer": "^10.4.27",
+    "postcss": "^8.5.8",
+    "tailwindcss": "^4.2.2"
+  },
+  "dependencies": {
+    "@fontsource/dancing-script": "^5.2.8",
+    "@fontsource/playfair-display": "^5.2.8",
+    "framer-motion": "^12.38.0",
+    "lucide-react": "^1.7.0"
+  }
+}

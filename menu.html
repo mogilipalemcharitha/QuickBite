@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Menu | QuickBite</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Playfair+Display:wght@700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="wrapper">
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="logo slide-in-left">QuickBite</div>
+      <div class="nav-links slide-in-top">
+        <a href="index.html">Home</a>
+        <a href="menu.html" class="active">Menu</a>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+      </div>
+    </nav>
+
+    <!-- Dashboard Section -->
+    <section class="dashboard-section slide-in-top">
+      <div class="flex-header">
+        <div>
+          <h1 class="welcome-title">Welcome back 👋</h1>
+          <p class="welcome-subtitle">What would you like to eat today?</p>
+        </div>
+        <div class="search-bar-container">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" class="food-search-input" placeholder="Search for food...">
+        </div>
+      </div>
+
+      <!-- Categories -->
+      <div class="category-scroll-container stagger-1">
+        <button class="chip active">Pizza 🍕</button>
+        <button class="chip">Burger 🍔</button>
+        <button class="chip">Biryani 🍗</button>
+        <button class="chip">Drinks 🥤</button>
+        <button class="chip">Desserts 🍰</button>
+      </div>
+
+      <!-- Offer Banner -->
+      <div class="offer-banner glass-panel stagger-2">
+        <div class="offer-content">
+          <h2>50% OFF<br>on your first order</h2>
+          <p>Use code <strong>QUICK50</strong></p>
+        </div>
+        <div class="offer-glow"></div>
+      </div>
+
+      <!-- Popular Near You -->
+      <div class="popular-section stagger-3">
+        <h2 class="section-title">Popular Near You</h2>
+        <div class="popular-grid">
+          <!-- Premium Card 1 -->
+          <div class="menu-card show-animate" style="animation-delay: 0.1s;">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80" alt="Gourmet Burger">
+            <div class="card-content">
+              <h3>Gourmet Burger</h3>
+              <p class="price">₹ 299</p>
+              <button class="add-to-cart-btn" onclick="addToCart('p1', 'Gourmet Burger', 299)">Add to Cart</button>
+            </div>
+          </div>
+          <!-- Premium Card 2 -->
+          <div class="menu-card show-animate" style="animation-delay: 0.2s;">
+            <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=800&q=80" alt="Truffle Pizza">
+            <div class="card-content">
+              <h3>Truffle Pizza</h3>
+              <p class="price">₹ 499</p>
+              <button class="add-to-cart-btn" onclick="addToCart('p2', 'Truffle Pizza', 499)">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Menu & Cart Section -->
+  <div id="menu-area" class="menu-cart-container">
+    <div class="wrapper split-layout">
+      
+      <!-- Menu Grid -->
+      <section class="menu-section fade-in-scroll">
+        <div class="section-header">
+          <h2>Our Menu</h2>
+          <p>Hand-crafted meals prepared with the finest ingredients.</p>
+        </div>
+        
+        <!-- Filter Bar -->
+        <div class="filter-container">
+          <button class="filter-btn active" data-filter="all">All Items</button>
+          <button class="filter-btn" data-filter="Pizza">Pizzas</button>
+          <button class="filter-btn" data-filter="Biryani">Biryanis</button>
+          <button class="filter-btn" data-filter="Burger">Burgers</button>
+          <button class="filter-btn" data-filter="Shawarma">Shawarmas</button>
+          <button class="filter-btn" data-filter="Fish">Fish</button>
+          <button class="filter-btn" data-filter="Sandwich">Sandwiches</button>
+          <div class="filter-divider"></div>
+          <button class="filter-btn budget-filter" data-filter="under200">Under ₹200</button>
+          <button class="filter-btn budget-filter" data-filter="under250">Under ₹250</button>
+        </div>
+
+        <div class="menu-grid" id="menu-grid-container">
+            <!-- Dynamic Items injected by JavaScript -->
+        </div>
+      </section>
+
+      <!-- Sticky Cart Sidebar -->
+      <aside class="cart-sidebar">
+        <div class="cart-sticky-box">
+          <div class="cart-header">
+            <h3>Your Order</h3>
+            <span id="cart-count" class="cart-badge">0</span>
+          </div>
+          
+          <div id="cart-items" class="cart-items">
+            <!-- Empty state default -->
+            <div class="cart-empty text-center" id="cart-empty">
+              Your cart is empty.
+            </div>
+          </div>
+          
+          <div class="cart-footer">
+            <div class="total-row">
+              <span>Total</span>
+              <span id="cart-total" class="font-bold">₹ 0</span>
+            </div>
+            <button class="checkout-btn" id="checkout-btn" disabled>Proceed to Checkout</button>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    function logout() {
+        localStorage.removeItem('steak_user');
+        window.location.href = 'login.html';
+    }
+  </script>
+</body>
+</html>

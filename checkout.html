@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Steakhouse</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Playfair+Display:wght@700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="wrapper">
+        <nav class="navbar">
+            <div class="logo">Steakhouse</div>
+            <div class="nav-links">
+                <a href="index.html">Back to Home</a>
+            </div>
+        </nav>
+
+        <main class="checkout-container fade-in-scroll">
+            <div class="checkout-split split-layout">
+                <!-- Delivery Form -->
+                <div class="checkout-form-container">
+                    <h2 class="checkout-title">Delivery Details</h2>
+                    <form id="checkout-form" class="checkout-form">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="name" required placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" id="phone" required placeholder="+91 98765 43210">
+                        </div>
+                        <div class="form-group">
+                            <label>Delivery Address</label>
+                            <textarea id="address" rows="3" required placeholder="123 Main Street, Appt 4B..."></textarea>
+                        </div>
+                        
+                        <h2 class="checkout-title mt-2">Payment Method</h2>
+                        <div class="payment-options">
+                            <label class="radio-label">
+                                <input type="radio" name="payment" value="cod" checked> Cash on Delivery (COD)
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="payment" value="upi"> UPI (GPay / PhonePe)
+                            </label>
+                        </div>
+
+                        <button type="submit" class="place-order-btn mt-2">Place Order</button>
+                    </form>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="cart-sticky-box summary-box">
+                    <h3 class="checkout-title">Order Summary</h3>
+                    <div id="checkout-items" class="cart-items checkout-items-list">
+                        <!-- Items injected here -->
+                    </div>
+                    <div class="cart-footer mt-2">
+                        <div class="total-row">
+                            <span>Total to Pay</span>
+                            <span id="checkout-total" class="font-bold">₹ 0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

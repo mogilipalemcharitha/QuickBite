@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Steakhouse</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Playfair+Display:wght@700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="auth-page">
+    <div class="wrapper auth-wrapper">
+        <nav class="navbar auth-navbar">
+            <div class="logo">Steakhouse</div>
+        </nav>
+
+        <main class="auth-container">
+            <div class="glow-orb orb-1"></div>
+            <div class="glow-orb orb-2"></div>
+            
+            <div class="auth-card glass-panel slide-in-top">
+                <h2 class="auth-title">Welcome Back</h2>
+                <p class="auth-subtitle">Log in to order premium culinary delights.</p>
+                <form id="login-form" class="auth-form">
+                    <div class="floating-group">
+                        <input type="email" id="login-email" required placeholder=" ">
+                        <label>Email Address</label>
+                    </div>
+                    <div class="floating-group">
+                        <input type="password" id="login-password" required placeholder=" ">
+                        <label>Password</label>
+                    </div>
+                    <button type="submit" class="auth-btn">Sign In</button>
+                    <p class="auth-switch">Don't have an account? <a href="signup.html">Sign up</a></p>
+                </form>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
